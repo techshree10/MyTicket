@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Ticket | MYTICKET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="loader-overlay" id="loader">
+    <div class="loader-logo">◆ MYTICKET</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div id="navbar"></div>
+
+  <section class="ticket-page">
+    <div class="container">
+      <div id="ticketContent"></div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function generateQrPattern(bookingId) {
+      // Deterministic pseudo-random QR-style grid from booking ID
+      let seed = 0;
+      for (let i = 0; i < bookingId.length; i++) seed += bookingId.charCodeAt(i);
+      const cells = [];
+      for (let i = 0; i < 100; i++) {
+        seed = (seed * 9301 + 49297) % 233280;
+        cells.push((seed / 233280) > 0.5 ? '' : 'white');
+      }
+      // Corner markers (top-left, top-right, bottom-left)
+      const setMarker = (startRow, startCol) => {
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const idx = (startRow + r) * 10 + (startCol + c);
+            if (idx >= 0 && idx < 100) cells[idx] = (r === 0 || r === 2 || c === 0 || c === 2) ? '' : 'white';
+          }
+        }
+      };
+      setMarker(0, 0); setMarker(0, 7); setMarker(7, 0);
+      return cells.map(c => `<div class="qr-cell ${c}"></div>`).join('');
+    }
+
+    function initTicket() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const booking = getBookingById(id);
+      const container = document.getElementById('ticketContent');
+
+      if (!booking) {
+        container.innerHTML = `
+          <div class="empty-state">
+            ${Icons.alert}
+            <h3>Ticket not found</h3>
+            <p>This ticket may have been removed or the link is incorrect.</p>
+            <a href="my-bookings.html" class="btn btn-gold btn-sm">View My Bookings</a>
+          </div>`;
+        return;
+      }
+
+      document.title = booking.eventName + ' — Ticket | MYTICKET';
+
+      const isCancelled = booking.status === 'Cancelled';
+
+      container.innerHTML = `
+        <div class="digital-ticket fade-in-up" style="${isCancelled ? 'opacity:0.5;' : ''}">
+          <div class="ticket-header">
+            <div class="ticket-logo">◆ MYTICKET</div>
+            <div class="ticket-tagline">Your Tickets. Your Experiences.</div>
+          </div>
+          <div class="ticket-body">
+            <img src="${booking.eventImage}" alt="${booking.eventName}" class="ticket-poster" onerror="this.src='https://picsum.photos/600/300?random=${booking.eventId}'">
+            <div class="ticket-details">
+              <h2 class="ticket-event-name">${booking.eventName}</h2>
+              ${isCancelled ? '<div style="text-align:center; margin-bottom:16px;"><span class="booking-status status-cancelled">CANCELLED</span></div>' : ''}
+              <div class="ticket-detail-grid">
+                <div class="ticket-detail-item">
+                  <div class="tdi-label">Date</div>
+                  <div class="tdi-value">${formatDate(booking.date)}</div>
+                </div>
+                <div class="ticket-detail-item">
+                  <div class="tdi-label">Time</div>
+                  <div class="tdi-value">${booking.time}</div>
+                </div>
+                <div class="ticket-detail-item">
+                  <div class="tdi-label">Venue</div>
+                  <div class="tdi-value">${booking.venue}</div>
+                </div>
+                <div class="ticket-detail-item">
+                  <div class="tdi-label">City</div>
+                  <div class="tdi-value">${booking.city}</div>
+                </div>
+                <div class="ticket-detail-item">
+                  <div class="tdi-label">Category</div>
+                  <div class="tdi-value">${booking.tier}</div>
+                </div>
+                <div class="ticket-detail-item">
+                  <div class="tdi-label">Seats</div>
+                  <div class="tdi-value">${booking.seats.join(', ')}</div>
+                </div>
+                <div class="ticket-detail-item">
+                  <div class="tdi-label">Tickets</div>
+                  <div class="tdi-value">${booking.quantity}</div>
+                </div>
+                <div class="ticket-detail-item">
+                  <div class="tdi-label">Amount Paid</div>
+                  <div class="tdi-value">${formatCurrency(booking.totalAmount)}</div>
+                </div>
+              </div>
+              <div class="ticket-qr-section">
+                <div class="qr-code">
+                  <div class="qr-visual">${generateQrPattern(booking.id)}</div>
+                </div>
+                <div class="ticket-qr-label">
+                  <strong>DEMO QR CODE</strong><br>
+                  Scan for demo check-in (not a real validated entry pass)
+                </div>
+              </div>
+            </div>
+            <div class="ticket-footer">
+              <div class="ticket-disclaimer">
+                ⚠ This is a <strong>demo digital ticket</strong> for frontend demonstration purposes only.
+                It is <strong>not a real validated entry pass</strong> and cannot be used for actual event entry.
+              </div>
+              <div class="ticket-id">Booking ID: ${booking.id}</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top:24px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-gold btn-lg" onclick="window.print()">
+            <span id="dlIcon"></span> Download / Print Ticket
+          </button>
+          <a href="my-bookings.html" class="btn btn-outline">My Bookings</a>
+          <a href="events.html" class="btn btn-ghost">Book More Events</a>
+        </div>`;
+      document.getElementById('dlIcon').innerHTML = Icons.download;
+    }
+    document.addEventListener('DOMContentLoaded', initTicket);
+  </script>
+</body>
+</html>

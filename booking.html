@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Tickets | MYTICKET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body id="bookingPage">
+  <div class="loader-overlay" id="loader">
+    <div class="loader-logo">◆ MYTICKET</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div id="navbar"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Book Tickets</h1>
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> Booking</div>
+      <div style="margin-top:12px;">
+        <h2 id="bookingEventName" style="font-size:1.3rem;"></h2>
+        <p id="bookingEventMeta" style="color:var(--text-secondary); font-size:0.9rem; margin-top:4px; display:flex; align-items:center; gap:6px; justify-content:center; flex-wrap:wrap;"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="demo-notice">
+        <span id="demoIcon"></span><span><strong>Demo Booking:</strong> No real payment is processed. Your booking is saved locally in your browser for demonstration.</span>
+      </div>
+      <div id="bookingContent">
+        <div class="booking-layout">
+          <!-- Left: Steps -->
+          <div>
+            <!-- Step 1: Date & Time -->
+            <div class="booking-step">
+              <h3><span class="step-number">1</span> Select Date &amp; Time</h3>
+              <h4 style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:10px;">Date</h4>
+              <div class="date-options" id="dateOptions"></div>
+              <h4 style="font-size:0.85rem; color:var(--text-secondary); margin: 20px 0 10px;">Time</h4>
+              <div class="time-options" id="timeOptions"></div>
+            </div>
+
+            <!-- Step 2: Ticket Category -->
+            <div class="booking-step">
+              <h3><span class="step-number">2</span> Ticket Category</h3>
+              <div class="ticket-cat-options" id="ticketCategories"></div>
+            </div>
+
+            <!-- Step 3: Quantity -->
+            <div class="booking-step">
+              <h3><span class="step-number">3</span> Number of Tickets</h3>
+              <div class="quantity-selector">
+                <button class="qty-btn" id="qtyDecrease">−</button>
+                <span class="qty-display" id="qtyDisplay">1</span>
+                <button class="qty-btn" id="qtyIncrease">+</button>
+                <span style="color:var(--text-secondary); font-size:0.82rem; margin-left:8px;">Max 10 tickets</span>
+              </div>
+            </div>
+
+            <!-- Step 4: Seat Selection -->
+            <div class="booking-step">
+              <h3><span class="step-number">4</span> Select Your Seats</h3>
+              <div class="seat-legend">
+                <div class="legend-item"><span class="legend-dot available"></span> Available</div>
+                <div class="legend-item"><span class="legend-dot selected"></span> Selected</div>
+                <div class="legend-item"><span class="legend-dot booked"></span> Booked</div>
+              </div>
+              <div class="seat-map-container">
+                <div class="seat-screen">
+                  <div class="seat-screen-bar"></div>
+                  <div class="seat-screen-label">STAGE / SCREEN</div>
+                </div>
+                <div class="seat-map" id="seatMap"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Summary -->
+          <div>
+            <div class="booking-summary">
+              <h3>Booking Summary</h3>
+              <div class="summary-row"><span class="label">Event</span><span class="value" id="summaryEventName">-</span></div>
+              <div class="summary-row"><span class="label">Date</span><span class="value" id="summaryDate">-</span></div>
+              <div class="summary-row"><span class="label">Time</span><span class="value" id="summaryTime">-</span></div>
+              <div class="summary-row"><span class="label">Category</span><span class="value" id="summaryCategory">-</span></div>
+              <div class="summary-row"><span class="label">Venue</span><span class="value" id="summaryVenue">-</span></div>
+              <div class="summary-row"><span class="label">Tickets</span><span class="value" id="summaryQty">1</span></div>
+              <div class="summary-row" style="align-items:flex-start;"><span class="label">Seats</span></div>
+              <div class="summary-seats" id="summarySeats"></div>
+
+              <div class="coupon-input">
+                <input type="text" id="couponInput" placeholder="Coupon code (try GOLD20)">
+                <button class="btn btn-outline btn-sm" id="applyCouponBtn">Apply</button>
+              </div>
+
+              <div class="summary-divider"></div>
+              <div class="summary-row"><span class="label">Subtotal</span><span class="value" id="summarySubtotal">₹0</span></div>
+              <div class="summary-row" id="summaryDiscountRow" style="display:none;"><span class="label">Discount</span><span class="value" id="summaryDiscount" style="color:var(--success);">- ₹0</span></div>
+              <div class="summary-row"><span class="label">Taxes (18% GST)</span><span class="value" id="summaryTax">₹0</span></div>
+              <div class="summary-divider"></div>
+              <div class="summary-total">
+                <span class="total-label">Total Payable</span>
+                <span class="total-amount" id="summaryTotal">₹0</span>
+              </div>
+              <button class="btn btn-gold btn-block btn-lg" id="confirmBookingBtn">Confirm Booking</button>
+              <p style="text-align:center; font-size:0.75rem; color:var(--text-secondary); margin-top:12px;">Demo payment — no real transaction occurs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+  <script>document.getElementById('demoIcon').innerHTML = Icons.info;</script>
+</body>
+</html>

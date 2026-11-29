@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MYTICKET | Your Tickets. Your Experiences.</title>
+  <meta name="description" content="MYTICKET - Premium ticket booking for movies, concerts, sports, theatre, and comedy events.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader-overlay" id="loader">
+    <div class="loader-logo">◆ MYTICKET</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- Navbar -->
+  <div id="navbar"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles"></div>
+    <div class="hero-content">
+      <h1>Discover. Book. <span class="gold-text">Experience.</span></h1>
+      <p class="subtitle">Your favourite events, just one click away.</p>
+      <div class="search-suggestions">
+        <form class="search-bar" id="heroSearch">
+          <input type="text" id="heroSearchInput" placeholder="Search events, movies, concerts, cities...">
+          <button type="submit" class="btn btn-gold">
+            <span id="heroSearchIcon"></span> Explore Now
+          </button>
+        </form>
+        <div class="suggestions-list" id="searchSuggestions"></div>
+      </div>
+      <div style="margin-top:24px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="events.html" class="btn btn-outline btn-sm">All Events</a>
+        <a href="movies.html" class="btn btn-outline btn-sm">Movies</a>
+        <a href="concerts.html" class="btn btn-outline btn-sm">Concerts</a>
+        <a href="sports.html" class="btn btn-outline btn-sm">Sports</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Events -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><span class="gold-text">Trending</span> Events</h2>
+        <a href="events.html" class="section-link">View All <span id="arrowR"></span></a>
+      </div>
+      <div class="event-grid" id="trendingEvents"></div>
+    </div>
+  </section>
+
+  <!-- Popular Movies -->
+  <section class="section" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Popular <span class="gold-text">Movies</span></h2>
+        <a href="movies.html" class="section-link">View All <span id="arrowR2"></span></a>
+      </div>
+      <div class="event-grid" id="popularMovies"></div>
+    </div>
+  </section>
+
+  <!-- Upcoming Concerts -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Upcoming <span class="gold-text">Concerts</span></h2>
+        <a href="concerts.html" class="section-link">View All <span id="arrowR3"></span></a>
+      </div>
+      <div class="event-grid" id="upcomingConcerts"></div>
+    </div>
+  </section>
+
+  <!-- Live Sports -->
+  <section class="section" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Live <span class="gold-text">Sports</span></h2>
+        <a href="sports.html" class="section-link">View All <span id="arrowR4"></span></a>
+      </div>
+      <div class="event-grid" id="liveSports"></div>
+    </div>
+  </section>
+
+  <!-- Theatre & Comedy -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Theatre <span class="gold-text">Shows</span></h2>
+        <a href="theatre.html" class="section-link">View All <span id="arrowR5"></span></a>
+      </div>
+      <div class="event-grid" id="theatreShows"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Comedy <span class="gold-text">Shows</span></h2>
+        <a href="comedy.html" class="section-link">View All <span id="arrowR6"></span></a>
+      </div>
+      <div class="event-grid" id="comedyShows"></div>
+    </div>
+  </section>
+
+  <!-- Special Offers -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Special <span class="gold-text">Offers</span></h2>
+      </div>
+      <div class="offers-grid" id="offersGrid"></div>
+    </div>
+  </section>
+
+  <!-- Recommended Events -->
+  <section class="section" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Recommended <span class="gold-text">For You</span></h2>
+        <a href="events.html" class="section-link">View All <span id="arrowR7"></span></a>
+      </div>
+      <div class="event-grid" id="recommendedEvents"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/events.js"></script>
+  <script>
+    // Inject arrow icons
+    ['arrowR','arrowR2','arrowR3','arrowR4','arrowR5','arrowR6','arrowR7'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = Icons.arrowRight;
+    });
+    document.getElementById('heroSearchIcon').innerHTML = Icons.search;
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theatre | MYTICKET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-category="Theatre">
+  <div class="loader-overlay" id="loader">
+    <div class="loader-logo">◆ MYTICKET</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div id="navbar"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 id="categoryTitle">Theatre</h1>
+      <p>Plays, dramas, and live theatrical performances.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> Theatre</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sort-bar">
+        <input type="text" class="form-input" id="categorySearch" placeholder="Search theatre shows..." style="max-width:300px;">
+        <span class="results-count" id="resultsCount"></span>
+        <select id="sortSelect">
+          <option value="popularity">Sort: Popularity</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="date">Date: Soonest</option>
+        </select>
+      </div>
+      <div class="event-grid" id="categoryEventGrid"></div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

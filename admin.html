@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | MYTICKET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="loader-overlay" id="loader">
+    <div class="loader-logo">◆ MYTICKET</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-logo">◆ MYTICKET <span class="admin-badge">ADMIN</span></div>
+      <ul class="admin-nav">
+        <li><a href="#" data-section="dashboard" class="active"><span id="navDashIcon"></span> Dashboard</a></li>
+        <li><a href="#" data-section="events"><span id="navEventsIcon"></span> Event Management</a></li>
+        <li><a href="#" data-section="bookings"><span id="navBookingsIcon"></span> Bookings</a></li>
+        <li><a href="#" data-section="users"><span id="navUsersIcon"></span> Users</a></li>
+      </ul>
+      <div class="admin-sidebar-bottom">
+        <a href="#" class="admin-back-link" id="adminBackLink"><span id="navBackIcon"></span> Back to Website</a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="admin-toggle" id="adminToggle"><span id="toggleIcon"></span></button>
+          <h1 id="adminTitle">Dashboard</h1>
+        </div>
+        <div class="admin-user">
+          <span id="adminUserIcon"></span>
+          <span id="adminUserName">Admin</span>
+        </div>
+      </div>
+
+      <div class="admin-demo-notice">
+        <span id="demoIcon"></span><span><strong>Frontend-only admin demo:</strong> No secure role protection exists. Anyone can access this page. Do not use in production.</span>
+      </div>
+
+      <!-- Dashboard Section -->
+      <div class="admin-section active" id="admin-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" id="eventsStatIcon"></div>
+            <div class="stat-label">Total Events</div>
+            <div class="stat-value" id="statTotalEvents">0</div>
+            <div class="stat-change">Active listings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" id="usersStatIcon"></div>
+            <div class="stat-label">Demo Users</div>
+            <div class="stat-value" id="statTotalUsers">0</div>
+            <div class="stat-change">Registered accounts</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" id="bookingsStatIcon"></div>
+            <div class="stat-label">Demo Bookings</div>
+            <div class="stat-value" id="statTotalBookings">0</div>
+            <div class="stat-change">All-time bookings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" id="revenueStatIcon"></div>
+            <div class="stat-label">Demo Revenue</div>
+            <div class="stat-value" id="statRevenue">₹0</div>
+            <div class="stat-change">Confirmed bookings</div>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <div class="admin-table-header">
+            <h3>Recent Bookings</h3>
+            <button class="btn btn-gold btn-sm" onclick="switchAdminSection('bookings')">View All</button>
+          </div>
+          <div class="admin-table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Booking ID</th><th>Event</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th></tr>
+              </thead>
+              <tbody id="recentBookingsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events Section -->
+      <div class="admin-section" id="admin-events">
+        <div class="admin-table-wrap">
+          <div class="admin-table-header">
+            <h3>Event Management</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input type="text" class="admin-search" id="adminEventSearch" placeholder="Search events..." style="background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px 14px; color:var(--text-main); font-size:0.85rem; outline:none;">
+              <button class="btn btn-gold btn-sm" id="addEventBtn"><span id="addIcon"></span> Add Event</button>
+            </div>
+          </div>
+          <div class="admin-table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Image</th><th>Name</th><th>Category</th><th>Date</th><th>City</th><th>Price</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="adminEventsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookings Section -->
+      <div class="admin-section" id="admin-bookings">
+        <div class="admin-table-wrap">
+          <div class="admin-table-header">
+            <h3>Booking Management</h3>
+            <input type="text" id="adminBookingSearch" placeholder="Search bookings..." style="background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px 14px; color:var(--text-main); font-size:0.85rem; outline:none;">
+          </div>
+          <div class="admin-table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Booking ID</th><th>Event</th><th>Customer</th><th>Date</th><th>Tickets</th><th>Amount</th><th>Status</th></tr>
+              </thead>
+              <tbody id="adminBookingsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Section -->
+      <div class="admin-section" id="admin-users">
+        <div class="admin-table-wrap">
+          <div class="admin-table-header">
+            <h3>User Management</h3>
+          </div>
+          <div class="admin-table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Joined</th><th>Bookings</th><th>Total Spent</th></tr>
+              </thead>
+              <tbody id="adminUsersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Modal -->
+  <div class="modal-overlay" id="eventModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="eventModalTitle">Add New Event</h3>
+        <button class="modal-close" onclick="closeModal('eventModal')">&times;</button>
+      </div>
+      <form id="eventForm">
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label>Event Name *</label>
+            <input type="text" class="admin-form-input" id="eventName" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Category *</label>
+            <select class="admin-form-select" id="eventCategory" required>
+              <option value="Movies">Movies</option>
+              <option value="Concerts">Concerts</option>
+              <option value="Sports">Sports</option>
+              <option value="Theatre">Theatre</option>
+              <option value="Comedy">Comedy</option>
+              <option value="Festivals">Festivals</option>
+              <option value="Workshops">Workshops</option>
+              <option value="Special Events">Special Events</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label>Date *</label>
+            <input type="date" class="admin-form-input" id="eventDate" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Time *</label>
+            <input type="time" class="admin-form-input" id="eventTime" required>
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label>Venue *</label>
+            <input type="text" class="admin-form-input" id="eventVenue" required>
+          </div>
+          <div class="admin-form-group">
+            <label>City *</label>
+            <input type="text" class="admin-form-input" id="eventCity" required>
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label>Starting Price (₹) *</label>
+            <input type="number" class="admin-form-input" id="eventPrice" min="0" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Total Seats</label>
+            <input type="number" class="admin-form-input" id="eventSeats" min="1" value="100">
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label>Popularity (1-100)</label>
+            <input type="number" class="admin-form-input" id="eventPopularity" min="1" max="100" value="50">
+          </div>
+          <div class="admin-form-group">
+            <label>Image URL (optional)</label>
+            <input type="text" class="admin-form-input" id="eventImageUrl" placeholder="https://...">
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label>Upload Image (preview only)</label>
+          <input type="file" accept="image/*" class="admin-form-input" id="eventImageFile">
+          <div class="image-preview" id="eventImagePreview">No image</div>
+        </div>
+        <div class="admin-form-group">
+          <label>Description</label>
+          <textarea class="admin-form-textarea" id="eventDescription" rows="3"></textarea>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('eventModal')">Cancel</button>
+          <button type="submit" class="btn btn-gold">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification container -->
+  <div class="notification-container"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    // Inject icons
+    document.getElementById('navDashIcon').innerHTML = Icons.grid;
+    document.getElementById('navEventsIcon').innerHTML = Icons.film;
+    document.getElementById('navBookingsIcon').innerHTML = Icons.ticket;
+    document.getElementById('navUsersIcon').innerHTML = Icons.user;
+    document.getElementById('navBackIcon').innerHTML = Icons.arrowRight;
+    document.getElementById('toggleIcon').innerHTML = Icons.grid;
+    document.getElementById('adminUserIcon').innerHTML = Icons.user;
+    document.getElementById('demoIcon').innerHTML = Icons.alert;
+    document.getElementById('eventsStatIcon').innerHTML = Icons.film;
+    document.getElementById('usersStatIcon').innerHTML = Icons.user;
+    document.getElementById('bookingsStatIcon').innerHTML = Icons.ticket;
+    document.getElementById('revenueStatIcon').innerHTML = Icons.dollar;
+    document.getElementById('addIcon').innerHTML = Icons.plus;
+
+    // Set admin user name
+    const user = getCurrentUser();
+    if (user) document.getElementById('adminUserName').textContent = user.name;
+
+    // Render recent bookings on dashboard
+    function renderRecentBookings() {
+      const bookings = getAllBookings().sort((a, b) => new Date(b.bookedAt) - new Date(a.bookedAt)).slice(0, 5);
+      const tbody = document.getElementById('recentBookingsTable');
+      if (bookings.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-secondary);">No bookings yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = bookings.map(b => `
+        <tr>
+          <td style="font-family:monospace; font-size:0.78rem; color:var(--gold);">${b.id}</td>
+          <td>${b.eventName}</td>
+          <td>${b.userName || 'Guest'}</td>
+          <td>${formatDate(b.date)}</td>
+          <td>${formatCurrency(b.totalAmount)}</td>
+          <td><span class="booking-status ${b.status === 'Confirmed' ? 'status-confirmed' : 'status-cancelled'}" style="font-size:0.7rem;">${b.status}</span></td>
+        </tr>`).join('');
+    }
+    renderRecentBookings();
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Details | MYTICKET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="loader-overlay" id="loader">
+    <div class="loader-logo">◆ MYTICKET</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div id="navbar"></div>
+
+  <section class="details-hero">
+    <div class="container">
+      <div class="breadcrumb" style="justify-content:flex-start; margin-bottom:20px;">
+        <a href="index.html">Home</a> <span>/</span>
+        <a href="events.html">Events</a> <span>/</span>
+        <span id="detailsBreadcrumb">Details</span>
+      </div>
+      <div id="detailsContent"></div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function initEventDetails() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const event = getEventById(id);
+      const container = document.getElementById('detailsContent');
+
+      if (!event) {
+        container.innerHTML = `
+          <div class="empty-state">
+            ${Icons.alert}
+            <h3>Event not found</h3>
+            <p>This event may have been removed or the link is incorrect.</p>
+            <a href="events.html" class="btn btn-gold btn-sm">Browse Events</a>
+          </div>`;
+        return;
+      }
+
+      document.title = event.name + ' | MYTICKET';
+      document.getElementById('detailsBreadcrumb').textContent = event.name;
+
+      const availableSeats = event.seatsTotal - getBookedSeats(id, event.date, event.time).length;
+
+      container.innerHTML = `
+        <div class="details-layout">
+          <div class="details-poster">
+            <img src="${event.image}" alt="${event.name}" onerror="this.src='https://picsum.photos/600/800?random=${event.id}'">
+          </div>
+          <div class="details-info">
+            <h1>${event.name}</h1>
+            <span class="details-category">${event.category}</span>
+            <p class="details-desc">${event.description}</p>
+            <div class="details-meta-grid">
+              <div class="detail-meta-item">
+                <div class="meta-icon">${Icons.calendar}</div>
+                <div><div class="meta-label">Date</div><div class="meta-value">${formatDateLong(event.date)}</div></div>
+              </div>
+              <div class="detail-meta-item">
+                <div class="meta-icon">${Icons.clock}</div>
+                <div><div class="meta-label">Time</div><div class="meta-value">${event.time}</div></div>
+              </div>
+              <div class="detail-meta-item">
+                <div class="meta-icon">${Icons.mapPin}</div>
+                <div><div class="meta-label">Venue</div><div class="meta-value">${event.venue}</div></div>
+              </div>
+              <div class="detail-meta-item">
+                <div class="meta-icon">${Icons.ticket}</div>
+                <div><div class="meta-label">Available Seats</div><div class="meta-value">${availableSeats} / ${event.seatsTotal}</div></div>
+              </div>
+            </div>
+            <h3 style="font-size:1.1rem; margin-bottom:12px;">Ticket Categories</h3>
+            <div class="ticket-tiers">
+              ${event.tiers.map(t => `
+                <div class="tier-card">
+                  <div>
+                    <div class="tier-name">${t.name}</div>
+                    <div class="tier-info">${event.venue}, ${event.city}</div>
+                  </div>
+                  <div class="tier-price">${formatCurrency(t.price)}</div>
+                </div>`).join('')}
+            </div>
+            <div style="display:flex; gap:12px; margin-top:20px; flex-wrap:wrap;">
+              <a href="booking.html?id=${event.id}" class="btn btn-gold btn-lg">Book Tickets</a>
+              <a href="events.html" class="btn btn-outline">Back to Events</a>
+            </div>
+            <div class="demo-notice" style="margin-top:24px;">
+              <span><strong>Demo Notice:</strong> This is a frontend demonstration. Bookings are stored locally and are not real entry passes.</span>
+            </div>
+          </div>
+        </div>`;
+    }
+    document.addEventListener('DOMContentLoaded', initEventDetails);
+  </script>
+</body>
+</html>

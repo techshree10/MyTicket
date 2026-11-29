@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Events | MYTICKET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="loader-overlay" id="loader">
+    <div class="loader-logo">◆ MYTICKET</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div id="navbar"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Explore Events</h1>
+      <p>Discover and book the best events happening near you.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> Explore Events</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Category pills -->
+      <div class="category-bar" id="categoryBar"></div>
+
+      <div class="filter-layout">
+        <!-- Filters sidebar -->
+        <aside class="filter-sidebar">
+          <div class="filter-group">
+            <h4>Search</h4>
+            <input type="text" class="form-input" id="exploreSearch" placeholder="Search events...">
+          </div>
+          <div class="filter-group">
+            <h4>City</h4>
+            <select class="form-input" id="cityFilter"></select>
+          </div>
+          <div class="filter-group">
+            <h4>Date</h4>
+            <label class="filter-option"><input type="radio" name="dateFilter" value="all" checked> Any date</label>
+            <label class="filter-option"><input type="radio" name="dateFilter" value="week"> This week</label>
+            <label class="filter-option"><input type="radio" name="dateFilter" value="month"> This month</label>
+            <label class="filter-option"><input type="radio" name="dateFilter" value="3months"> Next 3 months</label>
+          </div>
+          <div class="filter-group">
+            <h4>Max Price</h4>
+            <input type="range" id="priceRange" min="100" step="100" value="50000">
+            <div class="filter-price-value" id="priceValue">₹50,000</div>
+          </div>
+          <button class="btn btn-ghost btn-block btn-sm" id="clearFilters">Clear Filters</button>
+        </aside>
+
+        <!-- Results -->
+        <div>
+          <div class="sort-bar">
+            <span class="results-count" id="exploreCount">0 events found</span>
+            <select id="exploreSort">
+              <option value="popularity">Sort: Popularity</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="date">Date: Soonest</option>
+            </select>
+          </div>
+          <!-- Hidden inputs to sync radio -->
+          <input type="hidden" id="dateFilter" value="all">
+          <div class="event-grid" id="exploreGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/events.js"></script>
+  <script>
+    // Sync radio date filter to hidden input
+    document.querySelectorAll('input[name="dateFilter"]').forEach(r => {
+      r.addEventListener('change', () => {
+        document.getElementById('dateFilter').value = r.value;
+        document.getElementById('dateFilter').dispatchEvent(new Event('change'));
+      });
+    });
+  </script>
+</body>
+</html>

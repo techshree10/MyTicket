@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | MYTICKET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body id="profilePage">
+  <div class="loader-overlay" id="loader">
+    <div class="loader-logo">◆ MYTICKET</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div id="navbar"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>My Profile</h1>
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> Profile</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="profile-layout">
+        <!-- Sidebar -->
+        <aside class="profile-sidebar">
+          <div class="profile-photo" id="profilePhoto">U</div>
+          <h3 id="profileName">User Name</h3>
+          <div class="profile-email" id="profileEmailDisplay">user@email.com</div>
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <div class="stat-num" id="statBookings">0</div>
+              <div class="stat-label">Bookings</div>
+            </div>
+            <div class="profile-stat">
+              <div class="stat-num" id="statConfirmed">0</div>
+              <div class="stat-label">Active</div>
+            </div>
+            <div class="profile-stat">
+              <div class="stat-num" id="statSpent">₹0</div>
+              <div class="stat-label">Spent</div>
+            </div>
+          </div>
+          <div style="margin-top:20px;">
+            <a href="my-bookings.html" class="btn btn-ghost btn-block btn-sm">My Bookings</a>
+          </div>
+          <div style="margin-top:8px;">
+            <a href="admin.html" class="btn btn-outline btn-block btn-sm">Admin Dashboard</a>
+          </div>
+        </aside>
+
+        <!-- Content -->
+        <div class="profile-content">
+          <h2>Account Information</h2>
+          <form id="profileForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" class="form-input" id="profileFullName">
+              </div>
+              <div class="form-group">
+                <label>Email (read-only)</label>
+                <input type="email" class="form-input" id="profileEmailInput" readonly style="opacity:0.6;">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" class="form-input" id="profilePhone" placeholder="+91 98765 43210">
+              </div>
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" class="form-input" id="profileCity" placeholder="Mumbai">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold">Save Changes</button>
+          </form>
+
+          <h2 style="margin-top:36px;">Recent Bookings</h2>
+          <div id="recentBookings"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Set email read-only value after auth init
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const user = getCurrentUser();
+        if (user) {
+          const emailInput = document.getElementById('profileEmailInput');
+          if (emailInput) emailInput.value = user.email;
+        }
+      }, 100);
+    });
+  </script>
+</body>
+</html>

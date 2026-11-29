@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings | MYTICKET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="loader-overlay" id="loader">
+    <div class="loader-logo">◆ MYTICKET</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div id="navbar"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>My Bookings</h1>
+      <p>View and manage your booked tickets.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> My Bookings</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="demo-notice">
+        <span id="demoIcon"></span><span><strong>Demo:</strong> Bookings are stored in your browser's local storage. They are not real tickets.</span>
+      </div>
+      <div class="sort-bar">
+        <input type="text" class="form-input" id="bookingSearch" placeholder="Search bookings..." style="max-width:300px;">
+        <select id="bookingFilter">
+          <option value="all">All Bookings</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div class="booking-list" id="bookingList"></div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('demoIcon').innerHTML = Icons.info;
+
+    function renderBookings() {
+      const user = requireAuth();
+      if (!user) return;
+
+      let bookings = getBookingsByUser(user.id);
+      const search = document.getElementById('bookingSearch').value.trim().toLowerCase();
+      const filter = document.getElementById('bookingFilter').value;
+
+      if (search) {
+        bookings = bookings.filter(b =>
+          b.eventName.toLowerCase().includes(search) ||
+          b.id.toLowerCase().includes(search) ||
+          b.venue.toLowerCase().includes(search)
+        );
+      }
+      if (filter !== 'all') {
+        bookings = bookings.filter(b => b.status === filter);
+      }
+      bookings.sort((a, b) => new Date(b.bookedAt) - new Date(a.bookedAt));
+
+      const container = document.getElementById('bookingList');
+      if (bookings.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            ${Icons.ticket}
+            <h3>No bookings found</h3>
+            <p>You haven't booked any tickets yet. Explore events and book your first ticket!</p>
+            <a href="events.html" class="btn btn-gold btn-sm">Explore Events</a>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = bookings.map(b => `
+        <div class="booking-card fade-in-up">
+          <div class="booking-card-img">
+            <img src="${b.eventImage}" alt="${b.eventName}" onerror="this.src='https://picsum.photos/200/150?random=${b.eventId}'">
+          </div>
+          <div class="booking-card-info">
+            <h3>${b.eventName}</h3>
+            <div class="booking-id">Booking ID: ${b.id}</div>
+            <div class="booking-meta">
+              <span>${Icons.calendar} ${formatDate(b.date)}</span>
+              <span>${Icons.clock} ${b.time}</span>
+              <span>${Icons.mapPin} ${b.venue}</span>
+              <span>${Icons.ticket} ${b.quantity} seat(s): ${b.seats.join(', ')}</span>
+            </div>
+          </div>
+          <div class="booking-card-actions">
+            <span class="booking-status ${b.status === 'Confirmed' ? 'status-confirmed' : 'status-cancelled'}">${b.status}</span>
+            <div style="color:var(--gold); font-weight:600; font-family:var(--font-heading); font-size:1.1rem;">${formatCurrency(b.totalAmount)}</div>
+            <div style="display:flex; gap:6px; margin-top:4px;">
+              <a href="ticket.html?id=${b.id}" class="btn btn-ghost btn-sm">View Ticket</a>
+              ${b.status === 'Confirmed' ? `<button class="btn btn-outline btn-sm" onclick="cancelBookingAction('${b.id}')">Cancel</button>` : ''}
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    function cancelBookingAction(id) {
+      if (!confirm('Are you sure you want to cancel this booking?')) return;
+      cancelBooking(id);
+      showNotification('Booking cancelled successfully', 'success');
+      renderBookings();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('bookingSearch').addEventListener('input', renderBookings);
+      document.getElementById('bookingFilter').addEventListener('change', renderBookings);
+      renderBookings();
+    });
+  </script>
+</body>
+</html>
